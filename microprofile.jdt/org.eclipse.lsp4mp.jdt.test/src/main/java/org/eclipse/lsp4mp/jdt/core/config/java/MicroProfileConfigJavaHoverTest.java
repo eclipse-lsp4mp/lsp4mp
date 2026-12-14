@@ -303,28 +303,28 @@ public class MicroProfileConfigJavaHoverTest extends BasePropertiesManagerTest {
 
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE, //
 				"greeting.message = ${asdf}\r\n" + "asdf = hello", //
-				javaProject);
+				javaProject, false, true);
 		assertJavaHover(new Position(14, 40), javaFileUri, JDT_UTILS, h(
 				"`greeting.message = hello` *in* [META-INF/microprofile-config.properties](" + propertiesFileUri + ")",
 				14, 28, 44));
 
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE, //
 				"greeting.message = ${${asdf}}\r\n" + "asdf = hjkl\r\n" + "hjkl = salutations", //
-				javaProject);
+				javaProject, false, true);
 		assertJavaHover(new Position(14, 40), javaFileUri, JDT_UTILS,
 				h("`greeting.message = salutations` *in* [META-INF/microprofile-config.properties](" + propertiesFileUri
 						+ ")", 14, 28, 44));
 
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE, //
 				"greeting.message = ${asdf:hi}\r\n", //
-				javaProject);
+				javaProject, false, true);
 		assertJavaHover(new Position(14, 40), javaFileUri, JDT_UTILS,
 				h("`greeting.message = hi` *in* [META-INF/microprofile-config.properties](" + propertiesFileUri + ")",
 						14, 28, 44));
 
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE, //
 				"greeting.message = ${asdf}\r\n", //
-				javaProject);
+				javaProject, false, true);
 		assertJavaHover(new Position(14, 40), javaFileUri, JDT_UTILS,
 				h("`greeting.message = ${asdf}` *in* [META-INF/microprofile-config.properties](" + propertiesFileUri
 						+ ")", 14, 28, 44));
