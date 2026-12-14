@@ -58,7 +58,6 @@ public class JDTMicroProfileProject {
 	private List<IConfigSource> configSources;
 
 	private transient IConfigSourcePropertiesProvider aggregatedPropertiesProvider = null;
-	private transient PropertyValueExpander propertyValueExpander = null;
 
 	public JDTMicroProfileProject(IJavaProject javaProject) {
 		this.javaProject = javaProject;
@@ -89,10 +88,7 @@ public class JDTMicroProfileProject {
 		if (unresolved == null) {
 			return defaultValue;
 		} else if (unresolved.contains("${")) {
-			if (propertyValueExpander == null) {
-				propertyValueExpander = new PropertyValueExpander(aggregatedPropertiesProvider);
-			}
-			String expandedValue = propertyValueExpander.getValue(propertyKey);
+			String expandedValue = new PropertyValueExpander(aggregatedPropertiesProvider).getValue(propertyKey);
 			if (expandedValue == null) {
 				return defaultValue;
 			}
@@ -217,7 +213,6 @@ public class JDTMicroProfileProject {
 	 */
 	public void evictConfigSourcesCache() {
 		configSources = null;
-		propertyValueExpander = null;
 		aggregatedPropertiesProvider = null;
 	}
 
@@ -235,7 +230,6 @@ public class JDTMicroProfileProject {
 				// If file comes from target folder, the file will not be updated.
 				if (configSource.getSourceConfigFileURI().endsWith(file.getLocation().toString())) {
 					configSource.reset();
-					propertyValueExpander = null;
 					aggregatedPropertiesProvider = null;
 					return true;
 				}
