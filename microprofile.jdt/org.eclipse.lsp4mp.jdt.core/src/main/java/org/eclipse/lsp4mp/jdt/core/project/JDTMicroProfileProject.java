@@ -233,7 +233,8 @@ public class JDTMicroProfileProject {
 		if (configSources != null) {
 			for (IConfigSource configSource : configSources) {
 				// If file comes from target folder, the file will not be updated.
-				if (configSource.getSourceConfigFileURI().endsWith(file.getLocation().toString())) {
+				String sourceConfigFileURI = configSource.getSourceConfigFileURI();
+				if (sourceConfigFileURI != null && sourceConfigFileURI.endsWith(file.getLocation().toString())) {
 					configSource.reset();
 					propertyValueExpander = null;
 					aggregatedPropertiesProvider = null;

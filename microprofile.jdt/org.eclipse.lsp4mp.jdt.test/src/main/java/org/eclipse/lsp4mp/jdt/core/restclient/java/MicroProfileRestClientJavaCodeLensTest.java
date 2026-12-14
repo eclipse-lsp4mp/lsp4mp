@@ -97,14 +97,14 @@ public class MicroProfileRestClientJavaCodeLensTest extends BasePropertiesManage
 		// get final value by following expressions transitively
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE,
 				"org.acme.restclient.CountriesService/mp-rest/url = https://restcountries.url/${asdf}\nasdf=${hjkl}\nhjkl=rest",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/rest", params, utils);
 
 		// /mp-rest/uri
 		// get final value though using default
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE,
 				"org.acme.restclient.CountriesService/mp-rest/url = https://restcountries.url/${ASDF:rest}",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/rest", params, utils);
 
 		// /mp-rest/uri
@@ -113,7 +113,7 @@ public class MicroProfileRestClientJavaCodeLensTest extends BasePropertiesManage
 		// but we also want to prevent the language server from freezing
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE,
 				"org.acme.restclient.CountriesService/mp-rest/url = https://restcountries.url/${asdf}\nasdf=${hjkl}\nhjkl=${org.acme.restclient.CountriesService/mp-rest/url}",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/${asdf}", params, utils);
 
 		// /mp-rest/uri
@@ -121,7 +121,7 @@ public class MicroProfileRestClientJavaCodeLensTest extends BasePropertiesManage
 		// this will also prevent the micro profile application from starting
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE,
 				"org.acme.restclient.CountriesService/mp-rest/url = https://restcountries.url/${org.acme.restclient.CountriesService/mp-rest/url}",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/${org.acme.restclient.CountriesService/mp-rest/url}", params,
 				utils);
 
@@ -129,7 +129,7 @@ public class MicroProfileRestClientJavaCodeLensTest extends BasePropertiesManage
 		// double reference
 		saveFile(MicroProfileConfigSourceProvider.MICROPROFILE_CONFIG_PROPERTIES_FILE,
 				"org.acme.restclient.CountriesService/mp-rest/url = https://restcountries.url/${asdf}${asdf}\nasdf=rest",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/restrest", params,
 				utils);
 
@@ -148,7 +148,7 @@ public class MicroProfileRestClientJavaCodeLensTest extends BasePropertiesManage
 				+ "lol2=${lol1}${lol1}${lol1}${lol1}${lol1}${lol1}${lol1}${lol1}${lol1}\n" //
 				+ "lol1=${lol}${lol}${lol}${lol}${lol}${lol}${lol}${lol}${lol}${lol}\n" //
 				+ "lol=lol",
-				javaProject);
+				javaProject, false, true);
 		assertCodeLenses("https://restcountries.url/${lulz}", params,
 				utils);
 

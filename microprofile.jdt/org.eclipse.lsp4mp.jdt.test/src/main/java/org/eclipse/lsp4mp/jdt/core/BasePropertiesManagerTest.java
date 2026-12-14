@@ -269,6 +269,46 @@ public class BasePropertiesManagerTest {
 
 	protected static void saveFile(String configFileName, String content, IJavaProject javaProject, boolean inSource)
 			throws CoreException {
+		saveFile(configFileName, content, javaProject, inSource, false);
+	}
+
+	/**
+	 * Saves the given config file.
+	 *
+	 * When <code>mirrorToSource</code> is <code>true</code> and
+	 * <code>inSource</code> is <code>false</code>, also writes the same content
+	 * to the matching file under src/main/resources/. This mirrors what a real
+	 * IDE edit looks like (the user edits the source file, which is what the
+	 * workspace resource change listener reacts to in order to evict the config
+	 * sources cache - see JDTMicroProfileProject#updateConfigSource(IFile));
+	 * writing only to the output/target folder, as plain saveFile() does, is
+	 * treated by that listener as a derived/build artifact change and is
+	 * intentionally ignored. This avoids flaky tests when several saveFile()
+	 * calls to the same config file are immediately followed by an assertion
+	 * relying on the new content being picked up.
+	 *
+	 * @param configFileName the config file to save
+	 * @param content        the new content of the config file
+	 * @param javaProject    the Java project
+	 * @param inSource       true if the config file lives in the source folder
+	 *                       and false otherwise
+	 * @param mirrorToSource true to also save the file under src/main/resources/
+	 *                       so that the resource change listener picks up the
+	 *                       change like it would for a real IDE edit, and false
+	 *                       otherwise
+	 */
+	protected static void saveFile(String configFileName, String content, IJavaProject javaProject, boolean inSource,
+			boolean mirrorToSource) throws CoreException {
+		if (mirrorToSource && !inSource) {
+			// Write to src/main/resources/ first so the resource change listener (which
+			// only reacts to source file edits) evicts the config sources cache. This is
+			// a different IFile than the one updated below: there is no real Maven build
+			// in this headless test to copy it to the output folder, so we write both.
+			IFile sourceFile = javaProject.getProject().getFile(new Path("src/main/resources/" + configFileName));
+			updateFile(sourceFile, content);
+		}
+		// Write to the output/target folder, which is what getConfig() actually reads
+		// from (to pick up Maven-filtered values).
 		IFile file = getFile(configFileName, javaProject, inSource);
 		updateFile(file, content);
 	}
