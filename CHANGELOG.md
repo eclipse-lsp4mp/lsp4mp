@@ -1,5 +1,16 @@
 # MicroProfile Language Server Changelog
 
+## [0.19.0](https://github.com/eclipse-lsp4mp/lsp4mp/milestone/20?closed=1) (14 December, 2026)
+
+### Build
+ * Bump Java to 25 (required by jdtls). See [#554](https://github.com/eclipse-lsp4mp/lsp4mp/pull/554).
+ * Fix flaky property expression resolution tests (hover, REST client codelens). See [#565](https://github.com/eclipse-lsp4mp/lsp4mp/pull/565).
+ * Fix test failures caused by jdtls adding `groupId` to imported Maven project names (https://github.com/eclipse-jdtls/eclipse.jdt.ls/pull/3987). See [#558](https://github.com/eclipse-lsp4mp/lsp4mp/pull/558).
+ * Fix a test failure caused by changes to how jdtls handles links without URLs. See [#563](https://github.com/eclipse-lsp4mp/lsp4mp/pull/563).
+ * Avoid repeat CI triggers for PRs based on branches in this repo. See [#557](https://github.com/eclipse-lsp4mp/lsp4mp/pull/557).
+ * Update eclipse platform to 4.42 release. See [#561](https://github.com/eclipse-lsp4mp/lsp4mp/pull/561).
+ * Bump guava to 33.7.1-jre. See [#553](https://github.com/eclipse-lsp4mp/lsp4mp/pull/553).
+
 ## [0.18.0](https://github.com/eclipse-lsp4mp/lsp4mp/milestone/19?closed=1) (24 August, 2026)
 
 ### Bug Fixes
